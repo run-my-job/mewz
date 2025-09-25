@@ -1,18 +1,9 @@
 name: CI
 
-on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '**/*.md'
-  pull_request:
-    paths-ignore:
-      - '**/*.md'
-
+on: push
 jobs:
   run-integration-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout mewz
         uses: actions/checkout@v4
@@ -34,22 +25,19 @@ jobs:
       - name: Cache mewz
         uses: actions/cache@v4
         with:
-          path:
-            zig-cache
+          path: zig-cache
           key: ${{ runner.os }}-mewz
 
       - name: Cache Newlib
         uses: actions/cache@v4
         with:
-          path:
-            build/newlib
+          path: build/newlib
           key: ${{ runner.os }}-mewz-newlib
 
       - name: Cache lwIP
         uses: actions/cache@v4
         with:
-          path:
-            build/lwip
+          path: build/lwip
           key: ${{ runner.os }}-mewz-lwip
 
       - name: Build Mewz
